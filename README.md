@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Website
 
-## Getting Started
+A modern, responsive personal portfolio and blog built to showcase projects, skills, and weekly articles. 
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Modern Tech Stack**: Built with Next.js (App Router), React 19, and TypeScript.
+- **Styling & Animations**: Beautiful UI with Tailwind CSS v4 and smooth animations using Framer Motion (`motion`).
+- **Dark Mode Support**: Fully integrated dark and light themes using `next-themes`.
+- **MDX Blog**: Integrated blogging system supporting markdown and React components via `next-mdx-remote`.
+- **RSS Feed**: Auto-generated accessible RSS feed for blog posts (`feed`).
+- **Typography & Icons**: Highly optimized fonts (Geist) and elegant icons from `lucide-react`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: [Next.js](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations**: [Motion](https://motion.dev/)
+- **Content**: [MDX](https://mdxjs.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏃‍♂️ Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+Make sure you have Node.js installed (v18.17 or higher recommended).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd protfolio
+   ```
 
-## Deploy on Vercel
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to view the portfolio.
+
+## 📁 Project Structure
+
+- `/app`: Next.js App Router pages and layouts.
+- `/components`: Reusable React components (UI elements, layout, etc.).
+- `/content`: MDX files for blog posts.
+- `/public`: Static assets like images and fonts.
+- `/lib`: Utility functions and configuration.
+
+## 📝 License
+
+This project is open-source and available under the MIT License.
