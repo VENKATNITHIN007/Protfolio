@@ -26,17 +26,19 @@ export function Navbar() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+      className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60"
     >
       <nav className="container mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-        {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 text-lg font-mono font-semibold tracking-tight"
+          className="flex items-center gap-2 text-sm sm:text-base font-mono font-semibold tracking-tight"
         >
           <Terminal className="h-5 w-5 text-primary" />
-          <span className="text-foreground hidden sm:inline">{siteConfig.name}</span>
-          <span className="text-muted-foreground">.dev</span>
+          <span className="text-foreground hidden sm:inline">{siteConfig.name.toLowerCase()}</span>
+          <span className="text-muted-foreground">@portfolio</span>
+          <span className="text-primary hidden sm:inline">:</span>
+          <span className="text-muted-foreground hidden sm:inline">~</span>
+          <span className="text-primary hidden sm:inline">$</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -53,7 +55,7 @@ export function Navbar() {
               )}
             >
               {pathname === link.href ? "./" : ""}
-              {link.label}
+              {link.label.toLowerCase()}
             </Link>
           ))}
         </div>
@@ -93,7 +95,7 @@ export function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {pathname === link.href ? "./" : ""}
-                {link.label}
+                {link.label.toLowerCase()}
               </Link>
             ))}
           </div>

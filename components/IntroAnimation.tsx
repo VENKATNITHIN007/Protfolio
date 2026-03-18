@@ -2,77 +2,92 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-
-const greetings = [
-    "Hello",       // English
-    "Bonjour",     // French
-    "Hola",        // Spanish
-    "Ciao",        // Italian
-    "Namaste",     // Hindi
-    "Konnichiwa",  // Japanese
-    "안녕하세요",      // Korean
-    "Привет",      // Russian
-    "你好",         // Chinese
-    "مرحباً",        // Arabic
-];
+import { siteConfig } from "@/lib/constants";
 
 export function IntroAnimation() {
-    const [index, setIndex] = useState(0);
-    const [show, setShow] = useState(true);
+  const [show, setShow] = useState(true);
 
-    useEffect(() => {
-        // Prevent scrolling and ensure the window starts at top
-        window.scrollTo(0, 0);
-        document.body.style.overflow = "hidden";
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.body.style.overflow = "hidden";
 
-        const interval = setInterval(() => {
-            setIndex((prev) => {
-                if (prev === greetings.length - 1) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        setShow(false);
-                        document.body.style.overflow = ""; // restore scroll
-                    }, 600);
-                    return prev;
-                }
-                return prev + 1;
-            });
-        }, 200);
+    const timeout = setTimeout(() => {
+      setShow(false);
+      document.body.style.overflow = "";
+    }, 2600);
 
-        return () => {
-            clearInterval(interval);
-            document.body.style.overflow = "";
-        };
-    }, []);
+    return () => {
+      clearTimeout(timeout);
+      document.body.style.overflow = "";
+    };
+  }, []);
 
-    return (
-        <AnimatePresence>
-            {show && (
-                <motion.div
-                    className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
-                    initial={{ opacity: 1, y: 0 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+  const bootLines = [
+    "$ boot --terminal",
+    "[ok] loading profile",
+    "[ok] mounting workspace",
+    `ready: ${siteConfig.name.toLowerCase().replace(/\s+/g, "-")}.dev`,
+  ];
+
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
+          initial={{ opacity: 1, y: 0 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+        >
+          <motion.div
+            className="w-[90%] max-w-xl rounded-lg border border-border bg-card shadow-xl"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35 }}
+          >
+            <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-muted">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+              </div>
+              <span className="ml-2 text-xs text-muted-foreground font-mono">boot</span>
+            </div>
+            <motion.ul
+              className="px-4 py-5 space-y-2 text-sm sm:text-base font-mono text-foreground"
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: { staggerChildren: 0.18 },
+                },
+              }}
+            >
+              {bootLines.map((line) => (
+                <motion.li
+                  key={line}
+                  variants={{
+                    hidden: { opacity: 0, y: 6 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
                 >
-                    <div className="flex items-center gap-4 text-4xl sm:text-5xl md:text-6xl font-bold font-mono text-foreground">
-                        <span className="w-3 h-3 rounded-full bg-primary" />
-                        <div className="relative h-[1.2em] w-[250px] overflow-hidden flex items-center">
-                            <AnimatePresence mode="popLayout">
-                                <motion.span
-                                    key={index}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -40 }}
-                                    transition={{ duration: 0.2, ease: "easeOut" }}
-                                    className="absolute left-0"
-                                >
-                                    {greetings[index]}
-                                </motion.span>
-                            </AnimatePresence>
-                        </div>
-                    </div>
-                </motion.div>
-            )}
-        </AnimatePresence>
-    );
+                  <span className="text-primary">$</span> {line}
+                </motion.li>
+              ))}
+              <motion.li
+                variants={{
+                  hidden: { opacity: 0, y: 6 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+                className="typing-cursor"
+              >
+                hello
+              </motion.li>
+            </motion.ul>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }

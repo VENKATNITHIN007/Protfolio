@@ -28,15 +28,18 @@ export function BlogCard({ title, excerpt, date, slug, className }: BlogCardProp
   return (
     <Link href={`/blog/${slug}`}>
       <motion.article
-        whileHover={{ y: -5 }}
+        whileHover={{ y: -4 }}
         transition={{ duration: 0.2 }}
         className={cn(
-          "group relative overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:shadow-lg hover:border-primary/50",
+          "group relative overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:border-primary/60 hover:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]",
           className
         )}
       >
         <div className="space-y-3">
-          {/* Date & Reading Time */}
+          <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
+            <span className="text-primary">$</span>
+            <span>cat /blog/{slug}</span>
+          </div>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <time dateTime={date}>{formattedDate}</time>
             <span>•</span>
@@ -45,16 +48,10 @@ export function BlogCard({ title, excerpt, date, slug, className }: BlogCardProp
               {readingTime} min read
             </span>
           </div>
-
-          {/* Title */}
           <h3 className="text-lg font-semibold text-card-foreground group-hover:text-primary transition-colors">
             {title}
           </h3>
-
-          {/* Excerpt */}
           <p className="text-sm text-muted-foreground line-clamp-2">{excerpt}</p>
-
-          {/* Read More */}
           <div className="flex items-center text-sm font-medium text-primary pt-2">
             Read Article
             <ArrowRight className="ml-1 h-3 w-3 transition-transform group-hover:translate-x-1" />
