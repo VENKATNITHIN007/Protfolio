@@ -3,6 +3,7 @@
 import { Code2, Database, Wrench, Lightbulb } from "lucide-react";
 import { skills } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { Stack, Flex } from "@/components/shared/Layout";
 
 interface SkillCategoryProps {
   title: string;
@@ -13,13 +14,13 @@ interface SkillCategoryProps {
 
 function SkillCategory({ title, icon, skills, className }: SkillCategoryProps) {
   return (
-    <div className={cn("space-y-3", className)}>
-      <div className="flex items-center gap-2">
+    <Stack className={cn("gap-3", className)}>
+      <Flex className="gap-2">
         {icon}
         <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
           {title}
         </h3>
-      </div>
+      </Flex>
       <div className="flex flex-wrap gap-2">
         {skills.map((skill) => (
           <span
@@ -30,7 +31,7 @@ function SkillCategory({ title, icon, skills, className }: SkillCategoryProps) {
           </span>
         ))}
       </div>
-    </div>
+    </Stack>
   );
 }
 
@@ -40,7 +41,7 @@ interface SkillsProps {
 
 export function Skills({ className }: SkillsProps) {
   return (
-    <div className={cn("space-y-8", className)}>
+    <Stack className={cn("gap-8", className)}>
       <SkillCategory
         title="Languages"
         icon={<Code2 className="h-4 w-4 text-muted-foreground" />}
@@ -66,6 +67,6 @@ export function Skills({ className }: SkillsProps) {
         icon={<Lightbulb className="h-4 w-4 text-muted-foreground" />}
         skills={skills.concepts}
       />
-    </div>
+    </Stack>
   );
 }

@@ -5,11 +5,21 @@ export const siteConfig = {
   url: "https://venkatnithin.com",
   ogImage: "https://venkatnithin.com/og.jpg",
   links: {
-    github: "https://github.com/venkatnithin",
-    linkedin: "https://linkedin.com/in/venkatnithin",
-    twitter: "https://twitter.com/venkatnithin",
-    email: "contact@venkatnithin.com",
+    github: "https://github.com/venkatnithin007",
+    linkedin: "https://www.linkedin.com/in/venkat-nithin-085b4b200/",
+    twitter: "https://x.com/Zoro404Error",
+    twitterHandle: "@Zoro404Error",
+    email: "venkatnithinstudy@gmail.com",
   },
+  keywords: [
+    "Venkat Nithin",
+    "SaaS Builder",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "React Developer",
+    "TypeScript",
+    "Portfolio",
+  ],
 };
 
 export const skills = {
@@ -27,35 +37,4 @@ export const education = {
   institution: "Govt. Sri Krishnarajendra Silver Jubilee Technological Institute",
 };
 
-export const projects = [
-  {
-    title: "DueClock",
-    description: "SaaS Compliance Tracker (PWA)",
-    problem: "Manual tracking of compliance deadlines via Excel/WhatsApp leads to inefficiency and poor mobile accessibility.",
-    solution: "A clean, mobile-first Progressive Web App (PWA) that manages recurring due dates, manages clients, tracks compliance status, and streamlines team communication — all within a unified, easy-to-use dashboard.",
-    tech: ["Next.js", "MERN Stack", "TypeScript"],
-    liveUrl: "https://due-clock.vercel.app",
-    githubUrl: "https://github.com/venkatnithin/dueclock",
-    status: "Active",
-  },
-  {
-    title: "Project Two",
-    description: "Coming Soon",
-    problem: "Building something amazing...",
-    solution: "Currently in development. Stay tuned for updates!",
-    tech: ["Next.js", "TypeScript", "PostgreSQL"],
-    liveUrl: "#",
-    githubUrl: "#",
-    status: "In Progress",
-  },
-  {
-    title: "Project Three",
-    description: "Coming Soon",
-    problem: "Exciting new venture...",
-    solution: "Currently in development. Stay tuned for updates!",
-    tech: ["React", "Node.js", "MongoDB"],
-    liveUrl: "#",
-    githubUrl: "#",
-    status: "In Progress",
-  },
-];
+// Projects are now managed via MDX in content/projects/

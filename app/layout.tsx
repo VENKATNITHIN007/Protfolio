@@ -1,16 +1,17 @@
-import { ThemeProvider } from "@/components/ThemeProvider";
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { IntroAnimation } from "@/components/IntroAnimation";
 import { siteConfig } from "@/lib/constants";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { ThemeProvider } from "@/components/shared/ThemeProvider";
+import { IntroAnimation } from "@/components/shared/IntroAnimation";
+import { cn } from "@/lib/utils";
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+// --- Fonts ---
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -18,30 +19,55 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// --- Metadata Configuration ---
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "white" },
+    { media: "(prefers-color-scheme: dark)", color: "black" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: `${siteConfig.name} | ${siteConfig.title}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: ["Full Stack Developer", "SaaS", "Next.js", "React", "TypeScript", "MERN Stack"],
-  authors: [{ name: siteConfig.name }],
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  metadataBase: new URL(siteConfig.url),
+  
+  // Open Graph
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} | ${siteConfig.title}`,
+    title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
   },
+
+  // Twitter
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.title}`,
+    title: siteConfig.name,
     description: siteConfig.description,
-    creator: "@venkatnithin",
+    images: [siteConfig.ogImage],
+    creator: siteConfig.links.twitterHandle,
   },
+
+  // Verification & Robots
   robots: {
     index: true,
     follow: true,
@@ -53,13 +79,16 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    types: {
-      "application/rss+xml": `${siteConfig.url}/rss.xml`,
-    },
+
+  // Icons
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon-16x16.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 
+// --- Root Layout ---
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -68,13 +97,24 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${ibmPlexMono.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen flex flex-col`}
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased selection:bg-primary/10 selection:text-primary",
+          inter.variable,
+          jetbrainsMono.variable
+        )}
       >
-        <ThemeProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
           <IntroAnimation />
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <div className="relative flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>

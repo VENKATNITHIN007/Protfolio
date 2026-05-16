@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { getBlogPostBySlug, getBlogPostSlugs } from "@/lib/blog";
+import { getBlogPostBySlug, getBlogPostSlugs } from "@/lib/mdx";
 import { siteConfig } from "@/lib/constants";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
+import { Container, Stack, Flex } from "@/components/shared/Layout";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -63,8 +64,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   });
 
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <div className="space-y-8">
+    <Container className="max-w-3xl py-16">
+      <Stack className="gap-8">
         {/* Back Link */}
         <Link href="/blog">
           <Button variant="ghost" size="sm">
@@ -74,28 +75,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Link>
 
         {/* Header */}
-        <div className="space-y-4">
+        <Stack className="gap-4">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {post.title}
           </h1>
           
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
+          <Flex className="flex-wrap gap-4 text-sm text-muted-foreground">
+            <Flex className="gap-1">
               <Calendar className="h-4 w-4" />
               <time dateTime={post.date}>{formattedDate}</time>
-            </div>
-            <div className="flex items-center gap-1">
+            </Flex>
+            <Flex className="gap-1">
               <Clock className="h-4 w-4" />
               {readingTime} min read
-            </div>
+            </Flex>
             <span>•</span>
             <span>{siteConfig.name}</span>
-          </div>
+          </Flex>
 
           {/* Tags */}
-          
           {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
+            <Flex className="flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
@@ -104,9 +104,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   {tag}
                 </span>
               ))}
-            </div>
+            </Flex>
           )}
-        </div>
+        </Stack>
 
         {/* Content */}
         <article className="prose prose-zinc dark:prose-invert max-w-none">
@@ -127,7 +127,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </Stack>
+    </Container>
   );
 }

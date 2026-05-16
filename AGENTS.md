@@ -35,7 +35,7 @@ This repo is a personal portfolio + MDX blog built with Next.js (App Router), Re
 
 - Add a page:
   - Create `app/<route>/page.tsx`.
-  - Add a navigation entry in `components/Navbar.tsx` if needed.
+  - Add a navigation entry in `components/layout/Navbar.tsx` if needed.
 
 - Add a blog post:
   - Add `content/blog/<slug>.mdx` with frontmatter.

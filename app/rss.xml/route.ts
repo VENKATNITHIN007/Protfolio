@@ -1,9 +1,9 @@
 import { Feed } from "feed";
-import { getBlogPosts } from "@/lib/blog";
+import { getPublishedBlogPosts } from "@/lib/mdx";
 import { siteConfig } from "@/lib/constants";
 
 export async function GET() {
-  const posts = getBlogPosts();
+  const posts = getPublishedBlogPosts();
 
   const feed = new Feed({
     title: siteConfig.name,

@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { Github, Linkedin, Twitter, Rss, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/constants";
+import { Container, Flex } from "@/components/shared/Layout";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="w-full border-t border-border bg-background">
-      <div className="container mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <Container className="py-8">
+        <Flex className="flex-col sm:flex-row justify-between gap-4">
           {/* Copyright */}
           <p className="text-sm text-muted-foreground">
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
           {/* Social Links */}
-          <div className="flex items-center space-x-4">
+          <Flex className="gap-4">
             <Link
               href={siteConfig.links.github}
               target="_blank"
@@ -59,9 +60,9 @@ export function Footer() {
             >
               <Rss className="h-5 w-5" />
             </Link>
-          </div>
-        </div>
-      </div>
+          </Flex>
+        </Flex>
+      </Container>
     </footer>
   );
 }
