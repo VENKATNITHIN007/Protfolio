@@ -10,12 +10,12 @@ import { ReactNode } from "react";
 
 export function BlogCard({ slug, children, className }: { slug: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={`/blog/${slug}`}>
+    <Link href={`/blog/${slug}`} className="h-full block">
       <motion.article
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2 }}
         className={cn(
-          "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:border-primary/60 hover:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]",
+          "group relative flex flex-col h-full overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:border-primary/60 hover:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]",
           className
         )}
       >

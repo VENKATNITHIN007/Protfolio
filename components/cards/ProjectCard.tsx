@@ -15,7 +15,7 @@ export function ProjectCard({ children, className }: { children: ReactNode; clas
       whileHover={{ y: -5 }}
       transition={{ duration: 0.2 }}
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:shadow-xl hover:border-primary/50",
+        "group relative flex flex-col h-full overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:shadow-xl hover:border-primary/50",
         className
       )}
     >
