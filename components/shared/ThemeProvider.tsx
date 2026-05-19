@@ -23,28 +23,21 @@ interface ThemeToggleProps {
   className?: string;
 }
 
-/**
- * ThemeToggle: A button to switch between light and dark modes.
- */
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className={cn(
-        "p-2 rounded-md hover:bg-muted transition-colors",
+        "p-2 rounded-md hover:bg-muted transition-colors w-9 h-9 flex items-center justify-center",
         className
       )}
       aria-label="Toggle theme"
-      suppressHydrationWarning
     >
-      {isDark ? (
-        <Sun className="h-5 w-5" />
-      ) : (
-        <Moon className="h-5 w-5" />
-      )}
+      {/* Sun icon is shown only in dark mode, Moon icon is shown only in light mode */}
+      <Sun className="h-5 w-5 hidden dark:block" />
+      <Moon className="h-5 w-5 block dark:hidden" />
     </button>
   );
 }
