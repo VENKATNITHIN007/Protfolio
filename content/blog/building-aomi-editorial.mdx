@@ -1,0 +1,53 @@
+---
+title: "Building ΛOMI Editorial: Designing a Photographer Marketplace"
+date: "2026-05-19"
+excerpt: "Developing a full-stack photography platform with a custom bento grid portfolio editor, CDN media delivery, and secure dual-token authentication."
+tags: ["Next.js", "Express.js", "MongoDB", "Zustand", "Playwright"]
+featured: true
+---
+
+# Building ΛOMI Editorial: Designing a Photographer Marketplace
+
+As visual artists, photographers need premium, highly customizable websites to showcase their editorial work. To solve this, I built **ΛOMI Editorial**—a full-stack platform that acts as a discovery feed for clients and a studio dashboard for photographers.
+
+## The Problem
+
+Most generic website builders don't offer layout systems optimized for visual projects. Photographers often want editorial "bento grids" or dynamic gallery formats, while clients need a centralized directory to find and filter photographers based on location, pricing, and specific styles.
+
+## The Solution
+
+ΛOMI Editorial provides:
+- **Discover Feed**: Advanced search filters by specialty, location, and price.
+- **Bento Portfolio Builder**: An interactive editor allowing photographers to customize project grid layouts dynamically.
+- **CDN Media Pipeline**: Automatic compression and optimization of portfolio uploads via Cloudinary.
+- **Security First**: Double-token authentication with stateless JWT sessions inside secure HttpOnly cookies and CSRF protection.
+
+## Technical Architecture
+
+The platform separates the client from the backend to ensure scalability and clean separation of concerns.
+
+### Frontend (Next.js & Tailwind CSS)
+- **Feature-Sliced Design**: Domain-driven directory organization to isolate business modules like onboarding, discovery, and studio profiles.
+- **TanStack Query**: High-performance caching, pagination, and optimistic updates for server state.
+- **Zustand**: Lightweight client-side store for UI preferences without Redux boilerplate.
+
+### Backend (Express.js & MongoDB)
+- **Modular Services**: Separate controller and service layers handling authentication, media transformations, and emails.
+- **Zod Schema Validation**: Strict input parsing and validation on every route.
+- **Playwright E2E**: Comprehensive browser testing to automate user registration, onboarding sheets, and grid reordering validations.
+
+## Key Engineering Takeaways
+
+### 1. Optimize Media Delivery
+Serving raw photography uploads is extremely slow. By integrating Cloudinary's dynamic conversion APIs, images are served at optimized widths, formats, and compression levels, reducing page load times by over 70%.
+
+### 2. State Management Strategy
+Decoupling client state (UI toggles, active tabs) using Zustand from server state (search results, user profiles) using React Query created a highly predictable and bug-free data flow.
+
+### 3. Production Security
+Implementing secure, HttpOnly cookies for JWTs and verifying requests with custom CSRF middlewares prevents common web vulnerabilities like XSS and CSRF attacks.
+
+## Resources
+
+- [ΛOMI Editorial Live Site](https://aomi.space)
+- [GitHub Repository](https://github.com/venkatnithin007/Photophile)
