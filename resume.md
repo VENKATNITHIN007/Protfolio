@@ -6,15 +6,15 @@ Full Stack Developer and SaaS builder specializing in building high-performance 
 
 ## SKILLS
 * **Languages**: JavaScript, TypeScript, Python
-* **Frameworks & Libraries**: React, Next.js 15, Node.js, Express, Tailwind CSS, shadcn/ui
-* **Databases**: MongoDB, SQL
-* **Tools & Concepts**: Git, REST APIs, Cloudinary CDN, JWT Auth, Automation (n8n), PWA, Zod
+* **Frameworks & Libraries**: React, Next.js 15, Node.js, Express.js, Tailwind CSS, shadcn/ui
+* **Databases**: MongoDB, SQL (PostgreSQL)
+* **Tools & Developer Workflows**: NextAuth.js, OAuth, JWT, Zustand, React Query, Playwright (E2E), Cloudinary CDN, Zod, PWA, REST APIs, Automation (n8n), Git
 
 ## TECHNICAL PROJECTS
 
 ### DueClock – SaaS Compliance Tracker (PWA)
 *Tech Stack: Next.js, MongoDB, Express, Node.js, TypeScript, PWA, React Query*
-* Deployed App: [dueclock.in](https://dueclock.in) | Code: [github.com/VENKATNITHIN007/cahelp](https://github.com/VENKATNITHIN007/cahelp)
+* Deployed App: [dueclock.in](https://dueclock.in) | Code: [github.com/VENKATNITHIN007/cahelp](https://github.com/VENKATNITHIN007/dueclock)
 * **Architected and built** a mobile-first Progressive Web App (PWA) with **NextAuth (Google OAuth)** to manage tax compliance schedules and replace Excel sheets.
 * **Designed a client-firm relation schema** in **MongoDB** supporting CSV imports/exports (Zod-validated) to onboard hundreds of clients in seconds.
 * **Integrated automated notifications** using **Resend Email API** and customizable WhatsApp templates to instantly alert clients about upcoming deadlines.

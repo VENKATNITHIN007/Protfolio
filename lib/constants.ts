@@ -36,15 +36,17 @@ export const skills = {
   frameworks: ["React", "Next.js", "Node.js", "Express"],
   databases: ["MongoDB", "SQL"],
   tools: [
-    "Authentication: JWT, OAuth, Resend Email Verification",
-    "File Management: Multer + Cloudinary CDN Storage",
-    "PWA: Offline-ready (Built DueClock PWA)",
-    "Deployments: Vercel & Railway (DevOps Automation)",
-    "Forms & Validation: React Hook Form + Zod",
-    "Styling & UI: Tailwind CSS + shadcn/ui",
-    "State Management: Zustand & React Query",
-    "APIs: RESTful & Integration",
-    "Version Control: Git & GitHub"
+    "Authentication: JWT (Token Rotation), OAuth (Google), and NextAuth.js",
+    "File Management: Multer & Cloudinary CDN asset pipelines",
+    "PWA: Offline-first application architecture & Service Workers",
+    "Deployments: Automated CI/CD pipelines via Vercel & Railway",
+    "Forms & Validation: Type-safe schemas with React Hook Form & Zod",
+    "Styling & UI: Design systems with Tailwind CSS & shadcn/ui",
+    "State Management: Server-state (React Query) and Client-state (Zustand)",
+    "Testing: End-to-End (E2E) browser automation using Playwright",
+    "APIs: RESTful API design & third-party integrations (Resend API)",
+    "Automation: Custom event triggers and workflow orchestration (n8n)",
+    "Version Control: Git & collaborative team workflows on GitHub"
   ]
 };
 
