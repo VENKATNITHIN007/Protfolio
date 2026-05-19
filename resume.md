@@ -14,18 +14,19 @@ Full Stack Developer and SaaS builder specializing in building high-performance 
 
 ### DueClock – SaaS Compliance Tracker (PWA)
 *Tech Stack: Next.js, MongoDB, Express, Node.js, TypeScript, PWA, React Query*
-* Deployed App: [dueclock.in](https://dueclock.in) | Code: [github.com/VENKATNITHIN007/cahelp](https://github.com/VENKATNITHIN007/dueclock)
+* Deployed App: [dueclock.in](https://dueclock.in) | Code: [github.com/VENKATNITHIN007/dueclock](https://github.com/VENKATNITHIN007/dueclock)
 * **Architected and built** a mobile-first Progressive Web App (PWA) with **NextAuth (Google OAuth)** to manage tax compliance schedules and replace Excel sheets.
-* **Designed a client-firm relation schema** in **MongoDB** supporting CSV imports/exports (Zod-validated) to onboard hundreds of clients in seconds.
-* **Integrated automated notifications** using **Resend Email API** and customizable WhatsApp templates to instantly alert clients about upcoming deadlines.
-* **Configured responsive layout** using **Tailwind CSS & shadcn/ui**, achieving consistent UX across mobile devices and a fast offline experience using Service Workers.
+* **Designed a role-based team management system** in **MongoDB** supporting **Admin and Staff permissions** to delegate tasks and coordinate firm operations.
+* **Implemented CSV data operations** (validated with **Zod**) for importing and exporting client lists, reducing onboarding time.
+* **Enabled quick client updates** through pre-made email notifications and WhatsApp message templates to streamline compliance follow-ups.
 
 ### ΛOMI Editorial – Photographer Portfolio Marketplace
 *Tech Stack: Next.js 15, MongoDB, Express, TypeScript, Cloudinary CDN, Playwright*
 * Deployed App: [aomi.space](https://aomi.space) | Code: [github.com/venkatnithin007/Photophile](https://github.com/venkatnithin007/Photophile)
 * **Engineered a media uploads pipeline** with **Multer** and **Cloudinary CDN API**, automating image compression, layout mapping, and preventing orphaned assets.
+* **Integrated secure user authentication** using **NextAuth.js** and **Resend API** for email verification, combined with custom route middleware.
 * **Designed a dynamic Bento-style portfolio editor** using React aspect-ratio constraints to completely eliminate layout shifts during heavy media loading.
-* **Secured the photographer studio dashboard** using Next.js route middleware and **HTTP-only cookie JWT rotation** to protect private user data and prevent CSRF attacks.
+* **Secured photographer studio dashboards** using Next.js middleware and **HTTP-only cookie JWT rotation** to protect private user data and prevent CSRF attacks.
 * **Created E2E test coverage** using **Playwright** browser tests to automate user signup, photo upload flows, and dashboard editing.
 
 ## EDUCATION
