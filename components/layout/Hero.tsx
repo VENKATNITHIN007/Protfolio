@@ -31,7 +31,7 @@ export function Hero() {
           <motion.div className="space-y-4" variants={itemVariants}>
             <Flex className="gap-2 text-xs text-muted-foreground font-mono">
               <Terminal className="h-4 w-4 text-primary" />
-              <span>session: {siteConfig.name.toLowerCase().replace(/\s+/g, "-")}.dev</span>
+              <span>session: venkatnithin.space</span>
             </Flex>
             <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-7xl">
               {siteConfig.name}
@@ -52,13 +52,14 @@ export function Hero() {
               <Stack className="gap-2">
                 <div className="text-muted-foreground opacity-50">$ cat mission.txt</div>
                 <div className="text-foreground leading-relaxed">
-                  Building scalable SaaS products with a focus on automation,
-                  clean architecture, and exceptional user experiences.
+                  Securing a full-time software engineering role where I can contribute to shipping scalable systems.
                 </div>
               </Stack>
               <Stack className="gap-2">
-                <div className="text-muted-foreground opacity-50">$ locate --status</div>
-                <div className="text-foreground">Currently open to collaborations and full-time roles.</div>
+                <div className="text-muted-foreground opacity-50">$ cat focus.txt</div>
+                <div className="text-foreground leading-relaxed">
+                  Building functional SaaS applications, designing automated workflows, and writing clean, maintainable code.
+                </div>
               </Stack>
             </div>
           </motion.div>

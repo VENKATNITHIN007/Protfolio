@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Venkat Nithin",
   title: "SaaS Builder | Full Stack Developer",
-  description: "Passionate full-stack developer dedicated to building impactful products. Currently focusing on developing real-world projects and sharing insights through technical articles.",
-  url: "https://venkatnithin.com",
-  ogImage: "https://venkatnithin.com/og.jpg",
+  description: "Full-stack product engineer and SaaS builder specializing in Next.js, React, TypeScript, and automated workflows. Building high-performance, real-world web applications and sharing technical insights.",
+  url: "https://venkatnithin.space",
+  ogImage: "https://venkatnithin.space/og.png",
   links: {
     github: "https://github.com/venkatnithin007",
     linkedin: "https://www.linkedin.com/in/venkat-nithin-085b4b200/",
@@ -14,11 +14,20 @@ export const siteConfig = {
   keywords: [
     "Venkat Nithin",
     "SaaS Builder",
+    "Product Engineer",
     "Full Stack Developer",
+    "Full Stack Engineer",
     "Next.js Developer",
     "React Developer",
-    "TypeScript",
-    "Portfolio",
+    "TypeScript Engineer",
+    "Node.js Developer",
+    "MERN Stack Developer",
+    "MongoDB Developer",
+    "n8n Automation",
+    "API Integration Specialist",
+    "Web Developer Portfolio",
+    "Tech Blog",
+    "Technical Writer",
   ],
 };
 
@@ -26,8 +35,17 @@ export const skills = {
   languages: ["JavaScript", "TypeScript", "Python"],
   frameworks: ["React", "Next.js", "Node.js", "Express"],
   databases: ["MongoDB", "SQL"],
-  tools: ["Git", "REST APIs", "AI Tools", "Automation (n8n)"],
-  concepts: ["Authentication", "API Integration", "Responsive Design", "PWA"],
+  tools: [
+    "Authentication: JWT, OAuth, Resend Email Verification",
+    "File Management: Multer + Cloudinary CDN Storage",
+    "PWA: Offline-ready (Built DueClock PWA)",
+    "Deployments: Vercel & Railway (DevOps Automation)",
+    "Forms & Validation: React Hook Form + Zod",
+    "Styling & UI: Tailwind CSS + shadcn/ui",
+    "State Management: Zustand & React Query",
+    "APIs: RESTful & Integration",
+    "Version Control: Git & GitHub"
+  ]
 };
 
 export const education = {

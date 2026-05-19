@@ -23,10 +23,9 @@ export function IntroAnimation() {
   }, []);
 
   const bootLines = [
-    "$ boot --terminal",
-    "[ok] loading profile",
-    "[ok] mounting workspace",
-    `ready: ${siteConfig.name.toLowerCase().replace(/\s+/g, "-")}.dev`,
+    { text: "boot --terminal", isCommand: true },
+    { text: "mounting workspace...", isCommand: false },
+    { text: "ready: venkatnithin.space", isCommand: false },
   ];
 
   return (
@@ -66,13 +65,14 @@ export function IntroAnimation() {
             >
               {bootLines.map((line) => (
                 <motion.li
-                  key={line}
+                  key={line.text}
                   variants={{
                     hidden: { opacity: 0, y: 6 },
                     visible: { opacity: 1, y: 0 },
                   }}
                 >
-                  <span className="text-primary">$</span> {line}
+                  {line.isCommand && <span className="text-primary mr-1.5">$</span>}
+                  {line.text}
                 </motion.li>
               ))}
               <motion.li
@@ -80,9 +80,9 @@ export function IntroAnimation() {
                   hidden: { opacity: 0, y: 6 },
                   visible: { opacity: 1, y: 0 },
                 }}
-                className="typing-cursor"
               >
-                hello
+                <span className="text-primary mr-1.5">$</span>
+                <span className="typing-cursor" />
               </motion.li>
             </motion.ul>
           </motion.div>

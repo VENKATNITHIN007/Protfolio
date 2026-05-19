@@ -13,42 +13,20 @@ export default function AboutPage() {
   return (
     <Container className="py-16">
       <Stack className="gap-16">
-        {/* Header */}
-        <Stack className="gap-4">
+        {/* Header / Bio */}
+        <Stack className="gap-6">
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             About Me
           </h1>
-          <p className="max-w-3xl text-lg text-muted-foreground leading-relaxed">
-            I&apos;m {siteConfig.name}, a {siteConfig.title.toLowerCase()} passionate about building
-            products that solve real problems. My journey in tech started during my computer
-            science studies, and I&apos;ve been hooked on creating ever since.
-          </p>
+          <div className="max-w-3xl text-lg text-muted-foreground leading-relaxed space-y-4">
+            <p>
+              I&apos;m a full-stack developer and SaaS builder who absolutely loves building applications.
+            </p>
+            <p>
+              I turn SaaS ideas into reality, having designed and shipped live production platforms like <strong>DueClock</strong> (live at <a href="https://dueclock.in" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">dueclock.in</a>) and <strong>AOMI Editorial</strong> (live at <a href="https://aomi.space" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">aomi.space</a>).
+            </p>
+          </div>
         </Stack>
-
-        {/* Bio */}
-        <Section className="border-none py-0">
-          <Stack className="gap-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              Who Am I?
-            </h2>
-            <div className="prose prose-zinc dark:prose-invert max-w-none">
-              <p className="text-muted-foreground leading-relaxed">
-                {siteConfig.description} I enjoy taking projects from concept to completion,
-                focusing on both the technical architecture and user experience.
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                My approach combines solid engineering practices with a keen eye for design.
-                I believe the best products are those that not only work flawlessly under the hood
-                but also provide an intuitive experience for users.
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Currently, I&apos;m focused on building SaaS products and exploring AI automation
-                to streamline workflows. I&apos;m always learning and experimenting with new
-                technologies to stay at the forefront of web development.
-              </p>
-            </div>
-          </Stack>
-        </Section>
 
         {/* Education */}
         <Section className="border-none py-0">
@@ -95,27 +73,13 @@ export default function AboutPage() {
 
         {/* What I'm Looking For */}
         <Section className="border-none py-0">
-          <Stack className="gap-6">
+          <Stack className="gap-4">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
               What I&apos;m Looking For
             </h2>
-            <div className="prose prose-zinc dark:prose-invert max-w-none">
-              <p className="text-muted-foreground leading-relaxed">
-                I&apos;m currently seeking full-time opportunities as a Full Stack Developer or
-                SaaS Engineer. I&apos;m particularly interested in roles where I can:
-              </p>
-              <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                <li>Build and scale web applications from the ground up</li>
-                <li>Work with modern technologies like Next.js, React, and Node.js</li>
-                <li>Contribute to product decisions and technical architecture</li>
-                <li>Collaborate with cross-functional teams in an agile environment</li>
-                <li>Continue learning and growing as a developer</li>
-              </ul>
-              <p className="text-muted-foreground leading-relaxed mt-4">
-                If you&apos;re looking for someone who can bring both technical expertise and
-                product thinking to your team, I&apos;d love to hear from you!
-              </p>
-            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              I&apos;m currently seeking full-time opportunities or freelance contracts as a <strong>Full Stack Engineer</strong> or <strong>Product Engineer</strong> to build, secure, and scale modern web applications.
+            </p>
           </Stack>
         </Section>
       </Stack>
