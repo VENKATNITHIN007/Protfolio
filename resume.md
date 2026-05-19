@@ -24,7 +24,7 @@ Full Stack Developer and SaaS builder specializing in building high-performance 
 *Tech Stack: Next.js 15, MongoDB, Express, TypeScript, Cloudinary CDN, Playwright*
 * Deployed App: [aomi.space](https://aomi.space) | Code: [github.com/venkatnithin007/Photophile](https://github.com/venkatnithin007/Photophile)
 * **Engineered a media uploads pipeline** with **Multer** and **Cloudinary CDN API**, automating image compression, layout mapping, and preventing orphaned assets.
-* **Integrated secure user authentication** using **NextAuth.js** and **Resend API** for email verification, combined with custom route middleware.
+* **Integrated email verification pipelines** using the **Resend API** to register and verify new user accounts on signup.
 * **Designed a dynamic Bento-style portfolio editor** using React aspect-ratio constraints to completely eliminate layout shifts during heavy media loading.
 * **Secured photographer studio dashboards** using Next.js middleware and **HTTP-only cookie JWT rotation** to protect private user data and prevent CSRF attacks.
 * **Created E2E test coverage** using **Playwright** browser tests to automate user signup, photo upload flows, and dashboard editing.
