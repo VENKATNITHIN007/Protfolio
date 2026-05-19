@@ -1,53 +1,43 @@
 ---
-title: "Building ΛOMI Editorial: Designing a Photographer Marketplace"
+title: "Building ΛOMI Editorial: A platform for photographers"
 date: "2026-05-19"
-excerpt: "Developing a full-stack photography platform with a custom bento grid portfolio editor, CDN media delivery, and secure dual-token authentication."
-tags: ["Next.js", "Express.js", "MongoDB", "Zustand", "Playwright"]
+excerpt: "I built a marketplace where clients can find editorial photographers and photographers can build custom bento portfolios. Here is how I did it."
+tags: ["Next.js", "Express.js", "MongoDB", "Zustand"]
 featured: true
 ---
 
-# Building ΛOMI Editorial: Designing a Photographer Marketplace
+# Building ΛOMI Editorial: A platform for photographers
 
-As visual artists, photographers need premium, highly customizable websites to showcase their editorial work. To solve this, I built **ΛOMI Editorial**—a full-stack platform that acts as a discovery feed for clients and a studio dashboard for photographers.
+Photographers need a great way to showcase their work, and they usually love clean "bento grid" layouts. At the same time, clients struggle to find local photographers within their budget. 
 
-## The Problem
+To solve this, I built **ΛOMI Editorial** (which I also call Photophile)—a marketplace matching clients with editorial photographers.
 
-Most generic website builders don't offer layout systems optimized for visual projects. Photographers often want editorial "bento grids" or dynamic gallery formats, while clients need a centralized directory to find and filter photographers based on location, pricing, and specific styles.
+## What it does
 
-## The Solution
+*   **Discover Feed:** Clients can search for photographers and filter them by location, specialty, and price.
+*   **Bento Grid Editor:** Photographers can drag and drop their photos to design a custom portfolio layout.
+*   **Studio Dashboard:** A private area for photographers to update their bio, pricing, and settings.
 
-ΛOMI Editorial provides:
-- **Discover Feed**: Advanced search filters by specialty, location, and price.
-- **Bento Portfolio Builder**: An interactive editor allowing photographers to customize project grid layouts dynamically.
-- **CDN Media Pipeline**: Automatic compression and optimization of portfolio uploads via Cloudinary.
-- **Security First**: Double-token authentication with stateless JWT sessions inside secure HttpOnly cookies and CSRF protection.
+## How I built it
 
-## Technical Architecture
+I decided to split this project into two parts: a frontend app and a separate backend server.
 
-The platform separates the client from the backend to ensure scalability and clean separation of concerns.
+*   **Frontend (Next.js & Tailwind CSS):** Handles the user interface. I used **Zustand** for easy client state (like UI toggles) and **React Query** to fetch and cache photographer profiles.
+*   **Backend (Express.js & MongoDB):** Handles authentication, saving data, and managing uploads.
+*   **Cloudinary CDN:** Photographers upload high-resolution images, which are huge. I used Cloudinary to compress and resize images automatically so the site loads fast.
+*   **Playwright:** I wrote browser tests to automate clicking and forms, making sure the login and bento grid features never break.
 
-### Frontend (Next.js & Tailwind CSS)
-- **Feature-Sliced Design**: Domain-driven directory organization to isolate business modules like onboarding, discovery, and studio profiles.
-- **TanStack Query**: High-performance caching, pagination, and optimistic updates for server state.
-- **Zustand**: Lightweight client-side store for UI preferences without Redux boilerplate.
+## What I learned
 
-### Backend (Express.js & MongoDB)
-- **Modular Services**: Separate controller and service layers handling authentication, media transformations, and emails.
-- **Zod Schema Validation**: Strict input parsing and validation on every route.
-- **Playwright E2E**: Comprehensive browser testing to automate user registration, onboarding sheets, and grid reordering validations.
+### 1. Huge images will kill your website
+Camera photos are massive. At first, my page load times were awful. Compressing images on the fly using Cloudinary's API saved the website's performance.
 
-## Key Engineering Takeaways
+### 2. Separate frontend and backend is nice
+Keeping the backend code separate from the frontend made the project much cleaner. I could debug the API database routes without touching the UI code.
 
-### 1. Optimize Media Delivery
-Serving raw photography uploads is extremely slow. By integrating Cloudinary's dynamic conversion APIs, images are served at optimized widths, formats, and compression levels, reducing page load times by over 70%.
+### 3. Keep state simple
+I used React Query for anything coming from the database, and Zustand only for simple local UI actions. This kept the data flowing smoothly without any weird state bugs.
 
-### 2. State Management Strategy
-Decoupling client state (UI toggles, active tabs) using Zustand from server state (search results, user profiles) using React Query created a highly predictable and bug-free data flow.
-
-### 3. Production Security
-Implementing secure, HttpOnly cookies for JWTs and verifying requests with custom CSRF middlewares prevents common web vulnerabilities like XSS and CSRF attacks.
-
-## Resources
-
-- [ΛOMI Editorial Live Site](https://aomi.space)
-- [GitHub Repository](https://github.com/venkatnithin007/Photophile)
+## Try it out
+- **Live Link:** [aomi.space](https://aomi.space)
+- **Code:** [GitHub Repository](https://github.com/venkatnithin007/Photophile)
