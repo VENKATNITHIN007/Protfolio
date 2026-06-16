@@ -1,0 +1,84 @@
+---
+title: "Refactoring image storage: How I cleaned up my database with a purpose field"
+date: "2026-05-21"
+excerpt: "I had image IDs scattered across multiple models. Here is how I consolidated everything into a single Portfolio collection with a purpose field."
+tags: ["MongoDB", "Refactoring", "Database Design"]
+featured: false
+category: "ΛOMI Editorial"
+---
+
+# Refactoring image storage: How I cleaned up my database with a purpose field
+
+When I first started building **ΛOMI Editorial** (Photophile), photographers could upload images for different sections of their profile:
+*   A **Hero banner** at the top of the page.
+*   An **About photo** next to their bio.
+*   **Gallery items** in their main portfolio.
+*   **Card thumbnails** for search results.
+
+To keep track of this, my `Photographer` database model looked like this:
+
+```typescript
+// Old Photographer Schema (Messy relation lookups)
+interface IPhotographer {
+  username: string;
+  bio: string;
+  heroImageId: Schema.Types.ObjectId;  // ID reference
+  aboutImageId: Schema.Types.ObjectId; // ID reference
+  thumbnailId: Schema.Types.ObjectId;  // ID reference
+  // ...
+}
+```
+
+This created a major headache: every time a photographer changed their profile banner, I had to upload the new image to Cloudinary, save it to the image database, get the new ID, write a query to update the Photographer table, and delete the old file. If any step failed, I ended up with orphan files or broken image links.
+
+I decided to refactor this design. Here is how I simplified the image management system.
+
+## The Solution: A Single Model with a `purpose` Field
+
+I completely removed all image reference IDs from the `Photographer` schema. Instead, I consolidated all uploaded assets into a single `Portfolio` model and added a `purpose` field:
+
+```typescript
+// New Portfolio Schema
+export interface IPortfolio {
+  photographerId: mongoose.Types.ObjectId;
+  mediaUrl: string;
+  mediaType: "image" | "video";
+  purpose: "gallery" | "hero" | "about" | "thumbnail";
+}
+```
+
+By doing this:
+1.  The `Photographer` model is now clean text-only metadata (bio, username, location, specialties).
+2.  All media operations are centralized in one collection.
+
+## Fast Lookups with Compound Indexes
+
+Since we no longer store image IDs on the photographer profile, we have to find the correct images by querying the `Portfolio` collection. To prevent database lag, I added a compound index:
+
+```typescript
+portfolioSchema.index({ photographerId: 1, purpose: 1 });
+```
+
+Now, when a user visits a photographer's profile (e.g. `aomi.space/alex`), the API executes a single query to fetch all portfolio items matching that photographer ID. On the server side, we instantly split them by purpose:
+
+```typescript
+const portfolioItems = await Portfolio.find({ photographerId: photographer._id });
+
+const hero = portfolioItems.find(p => p.purpose === "hero") || null;
+const aboutImage = portfolioItems.find(p => p.purpose === "about") || null;
+const thumbnail = portfolioItems.find(p => p.purpose === "thumbnail") || null;
+const gallery = portfolioItems.filter(p => p.purpose === "gallery");
+
+return { profile: photographer, hero, aboutImage, thumbnail, gallery };
+```
+
+This sends all the profile assets back to the client in a single HTTP request!
+
+## Clean Upload & Replaced Flow
+
+When a photographer uploads a new hero image, the controller handles replacement automatically:
+1.  Check if a record with `purpose: "hero"` already exists.
+2.  If yes, change its purpose back to `"gallery"` (so the old hero banner is saved into their portfolio gallery instead of being deleted).
+3.  Create the new image record with `purpose: "hero"`.
+
+This refactor cleaned up the schemas, simplified file upload errors, and improved overall profile loading speed.

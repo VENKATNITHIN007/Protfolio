@@ -1,0 +1,71 @@
+---
+title: "How I structured multi-tenant data in DueClock to keep CA firms separate"
+date: "2026-05-11"
+excerpt: "Chartered Accountants handle confidential client data. Here is how I isolated firm data using Mongoose and dynamic tenant checks."
+tags: ["Next.js", "MongoDB", "Multi-Tenancy"]
+featured: false
+category: "DueClock"
+---
+
+# How I structured multi-tenant data in DueClock to keep CA firms separate
+
+When I was building **DueClock**, one of the biggest challenges was security. Chartered Accountants (CAs) handle very sensitive financial data for their clients. Since multiple CA firms use the platform, I needed to make sure that Firm A can never, under any circumstances, see Firm B's clients or deadlines.
+
+Instead of setting up separate databases for each firm (which is expensive and hard to manage), I went with a **shared database, isolated data** approach. Here is how I set it up.
+
+## The Tenant Identifier: `firmId`
+
+Every user on DueClock belongs to a specific firm. I added a `firmId` field to all the major database models:
+*   `Client`
+*   `DueDate`
+*   `Audit`
+*   `Firm`
+
+Here is a simplified look at the `Client` model:
+
+```typescript
+const clientSchema = new Schema<IClient>({
+  firmId: { type: Schema.Types.ObjectId, ref: "Firm", required: true, index: true },
+  name: { type: String, required: true },
+  email: { type: String },
+  // ... other fields
+});
+```
+
+By indexing the `firmId` field, MongoDB can query and filter records very quickly.
+
+## Enforcing Isolation at the API Layer
+
+To make sure no one can hack the API by changing user IDs in the request, I rely on **NextAuth** sessions. 
+
+When a user logs in, their `firmId` is saved directly inside their encrypted JWT session. On the server, we never trust the frontend to tell us which firm the request belongs to. We always extract it from the session:
+
+```typescript
+import { getServerSession } from "next-auth";
+import { NextResponse } from "next/server";
+import { authOptions } from "@/lib/auth";
+import { connectionToDatabase } from "@/lib/db";
+import Client from "@/models/Client";
+
+export async function GET(req: Request) {
+  // 1. Get session from server-side token
+  const session = await getServerSession(authOptions);
+  
+  if (!session?.user?.firmId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  await connectionToDatabase();
+
+  // 2. Query data filtered by the firmId from the session
+  const clients = await Client.find({ firmId: session.user.firmId });
+  
+  return NextResponse.json(clients);
+}
+```
+
+## Why this works so well
+
+1.  **It is secure:** Even if a user tries to modify API requests on the client side, they cannot change their session's `firmId` because the session is signed and managed on the server.
+2.  **It is simple:** Every database query just needs a `{ firmId: session.user.firmId }` check.
+3.  **Audit Logs:** Because we have the `firmId` in the session, we can log every action (like adding a client or updating a deadline) to an audit database to track what staff members are doing.

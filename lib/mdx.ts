@@ -24,6 +24,7 @@ export interface BaseContent {
 export interface BlogPost extends BaseContent {
   excerpt: string;
   coverImage?: string;
+  category?: string;
 }
 
 export interface Project extends BaseContent {
@@ -106,6 +107,7 @@ function normalizeBlog(post: ParsedPost): BlogPost {
     coverImage: typeof post.data.coverImage === "string" ? post.data.coverImage : undefined,
     status: post.data.status === "draft" ? "draft" : "published",
     featured: Boolean(post.data.featured),
+    category: typeof post.data.category === "string" ? post.data.category : undefined,
   };
 }
 

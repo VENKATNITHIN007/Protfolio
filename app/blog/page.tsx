@@ -1,36 +1,38 @@
 import { Metadata } from "next";
-import {
-  BlogCard,
-  BlogCardMeta,
-  BlogCardTitle,
-  BlogCardExcerpt,
-  BlogCardFooter
-} from "@/components/cards/BlogCard";
+import { Suspense } from "react";
 import { getPublishedBlogPosts } from "@/lib/mdx";
-import { Container, Stack, Grid, Section } from "@/components/shared/Layout";
+import { Container, Stack } from "@/components/shared/Layout";
+import BlogList from "@/components/blog/BlogList";
+import { Terminal } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Blog",
   description: "Articles on SaaS development, full stack engineering, and technology.",
 };
 
+function BlogListFallback() {
+  return (
+    <div className="space-y-4 font-mono text-sm text-muted-foreground py-8">
+      <div className="flex items-center gap-2">
+        <span className="text-primary animate-pulse">$</span>
+        <span className="animate-pulse">loading devlogs catalog...</span>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 opacity-40">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="border border-border bg-card/50 rounded-lg p-6 h-48 space-y-4">
+            <div className="h-4 bg-muted rounded w-1/3 animate-pulse" />
+            <div className="h-6 bg-muted rounded w-3/4 animate-pulse" />
+            <div className="h-4 bg-muted rounded w-full animate-pulse" />
+            <div className="h-4 bg-muted rounded w-2/3 animate-pulse" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function BlogPage() {
   const posts = getPublishedBlogPosts();
-
-  // Group posts by year
-  const postsByYear = posts.reduce((acc, post) => {
-    const year = new Date(post.date).getFullYear();
-    if (!acc[year]) {
-      acc[year] = [];
-    }
-    acc[year].push(post);
-    return acc;
-  }, {} as Record<number, typeof posts>);
-
-  // Sort years in descending order
-  const sortedYears = Object.keys(postsByYear)
-    .map(Number)
-    .sort((a, b) => b - a);
 
   return (
     <Container className="py-16">
@@ -44,41 +46,18 @@ export default function BlogPage() {
             Thoughts on SaaS development, full stack engineering, AI automation, and my journey
             as a developer. I write about things I learn and projects I build.
           </p>
-          <p className="text-sm text-muted-foreground">
-            {posts.length} {posts.length === 1 ? "post" : "posts"} published
-          </p>
+          <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+            <Terminal className="h-4 w-4 text-primary" />
+            <span>cat /sys/blog/status_report</span>
+            <span>•</span>
+            <span>{posts.length} {posts.length === 1 ? "log" : "logs"} loaded</span>
+          </div>
         </Stack>
 
-        {/* Posts by Year */}
-        <Stack className="gap-12">
-          {sortedYears.length > 0 ? (
-            sortedYears.map((year) => (
-              <Section key={year} className="border-none py-0">
-                <Stack className="gap-6">
-                  <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-                    {year}
-                  </h2>
-                  <Grid className="gap-6 sm:grid-cols-2">
-                    {postsByYear[year].map((post) => (
-                      <BlogCard key={post.slug} slug={post.slug}>
-                        <BlogCardMeta date={post.date} slug={post.slug} excerpt={post.excerpt} />
-                        <BlogCardTitle>{post.title}</BlogCardTitle>
-                        <BlogCardExcerpt>{post.excerpt}</BlogCardExcerpt>
-                        <BlogCardFooter />
-                      </BlogCard>
-                    ))}
-                  </Grid>
-                </Stack>
-              </Section>
-            ))
-          ) : (
-            <div className="text-center py-12 border rounded-lg border-dashed">
-              <p className="text-muted-foreground">
-                No posts yet. Check back soon!
-              </p>
-            </div>
-          )}
-        </Stack>
+        {/* Interactive Blog List */}
+        <Suspense fallback={<BlogListFallback />}>
+          <BlogList posts={posts} />
+        </Suspense>
       </Stack>
     </Container>
   );
