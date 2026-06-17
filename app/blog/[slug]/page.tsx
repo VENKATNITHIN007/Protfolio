@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { PasswordValidator } from "@/components/interactive/PasswordValidator";
+import { JwtDecoder } from "@/components/interactive/JwtDecoder";
+import { TokenVisualizer } from "@/components/interactive/TokenVisualizer";
+import { ModelOptimizer } from "@/components/interactive/ModelOptimizer";
 import { getBlogPostBySlug, getBlogPostSlugs } from "@/lib/mdx";
 import { siteConfig } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
@@ -110,7 +114,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Content */}
         <article className="prose prose-zinc dark:prose-invert max-w-none">
-          <MDXRemote source={post.content} />
+          <MDXRemote 
+            source={post.content} 
+            components={{ 
+              PasswordValidator,
+              JwtDecoder,
+              TokenVisualizer,
+              ModelOptimizer
+            }} 
+          />
         </article>
 
         {/* Footer */}

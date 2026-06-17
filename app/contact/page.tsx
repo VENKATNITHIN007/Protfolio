@@ -91,10 +91,10 @@ export default function ContactPage() {
         {/* Compact Resume Section */}
         <FlexRow className="w-full justify-center pt-4 border-t border-border/50 gap-5">
           <p className="text-sm text-muted-foreground hidden sm:block ">Need my technical background?</p>
-          <Link href="/resume/Venkat_Nithin_Resume.pdf" download>
-            <Button variant="outline" size="sm" className="font-mono h-10 px-6">
+          <Link href="/resume/Venkat_Nithin_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <Button variant="outline" size="sm" className="font-mono h-10 px-6 hover:bg-primary/10 hover:text-primary transition-colors">
               <FileDown className="mr-2 h-4 w-4" />
-              Download CV
+              View Resume
             </Button>
           </Link>
         </FlexRow>

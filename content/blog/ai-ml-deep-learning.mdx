@@ -143,6 +143,8 @@ By applying the calculus **Chain Rule**, the system computes a derivative value 
 
 *   **The Gradient's Function:** The gradient acts strictly as a directional tracking map. It does not alter the weight or bias numbers yet. Instead, it serves as a precise compass in memory, telling the machine: *"If you increase Weight W by a fraction, the overall Loss Score will decrease. If you decrease Bias b, the Loss Score will increase."* It provides the exact mathematical coordinates needed to reduce the model's error.
 
+<ModelOptimizer />
+
 <h3 className="text-lg font-bold text-foreground mt-8 mb-4">Step 4: The Optimizer (Physically Tweaking the Parameters)</h3>
 
 The gradient tracking map is handed over to a management algorithm called the **Optimizer** (such as Adam or Stochastic Gradient Descent). The Optimizer reads the directional gradient arrows and physically overwrites the old weight and bias numbers inside the computer's memory using a strict step formula:

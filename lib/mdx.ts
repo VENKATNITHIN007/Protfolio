@@ -155,3 +155,9 @@ export function getPublishedProjects() { return getProjects().filter(p => p.stat
 
 /** Use this to highlight specific projects on the home page. */
 export function getFeaturedProjects() { return getPublishedProjects().filter(p => p.featured); }
+
+/** Use this on the individual project page (e.g., /projects/[slug]). */
+export function getProjectBySlug(slug: string) { return getProjects().find(p => p.slug === slug) ?? null; }
+
+/** Use this ONLY for Next.js generateStaticParams to tell the machine which URLs to build. */
+export function getProjectSlugs() { return getPublishedProjects().map(p => p.slug); }

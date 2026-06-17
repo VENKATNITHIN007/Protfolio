@@ -123,10 +123,10 @@ export function ProjectCardFooter({
       </div>
       {slug && (
         <Link
-          href={`/blog?filter=${slug}`}
+          href={`/projects/${slug}`}
           className="text-xs font-mono font-bold text-primary hover:underline underline-offset-4"
         >
-          CASE STUDIES _
+          READ CASE STUDY _
         </Link>
       )}
     </div>

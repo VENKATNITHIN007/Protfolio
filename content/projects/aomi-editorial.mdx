@@ -1,22 +1,34 @@
 ---
 title: ΛOMI Editorial
 date: 2026-05-19
-description: A full-stack marketplace connecting editorial photographers with clients.
-tech: [Next.js, Express.js, TypeScript, MongoDB, Zustand, Playwright]
+description: A decoupled, dual-architecture marketplace connecting editorial photographers with high-end clients.
+tech: [Next.js, Express.js, TypeScript, MongoDB, Zustand, React Query, Playwright]
 liveUrl: https://aomi.space
 githubUrl: https://github.com/venkatnithin007/Photophile
 featured: true
 phase: Active
 ---
 
-## The Problem
-Freelance editorial photographers often struggle to showcase their portfolios dynamically and connect with high-paying clients, while clients lack a streamlined platform to discover photographers by specific location, budget, and specialty.
+## Executive Summary
+ΛOMI Editorial is a domain-driven marketplace architected to solve a critical two-sided market problem: empowering freelance photographers with dynamic, shareable bento-grid portfolios while providing clients with a hyper-filtered discovery engine based on location, budget, and specialty.
 
-## The Solution
-A full-stack, domain-driven photographer marketplace. Photographers get a shareable, responsive public profile that acts as their personal website, along with a studio dashboard to customize their portfolio layouts using an interactive bento grid builder. Clients can filter talent using location, price, and specialty metrics.
+## The Architecture
+To handle the heavy I/O of image processing without blocking the UI thread, I intentionally **decoupled the architecture**. 
+- **Frontend**: A highly-responsive, SSR-optimized interface built with Next.js App Router and TailwindCSS. I utilized React Query for server-state caching (eliminating UI flicker) and Zustand for localized global state.
+- **Backend**: A dedicated, stateless Node.js/Express REST API that handles secure media uploads, complex aggregation pipelines, and custom authentication.
 
-## Key Features
-- **Bento Portfolio Builder**: Drag-and-drop layouts with Cloudinary CDN-optimized media.
-- **Discovery Feed**: Advanced filtering across specialties, pricing tiers, and locations.
-- **Dual-Token Auth**: Secure HTTP-Only JWT authentication combined with custom CSRF protection.
-- **E2E Testing**: Robust regression guardrails with a complete Playwright browser test suite.
+## Hard Engineering Problems Solved
+
+### 1. Enterprise-Grade Custom Authentication
+Rather than relying on expensive managed providers (like Auth0 or Clerk), I engineered a secure, dual-token (Access + Refresh) JWT authentication system from scratch.
+- **XSS Prevention**: Tokens are securely transmitted and stored exclusively in `httpOnly`, `secure`, and `sameSite` cookies.
+- **CSRF Defense**: Implemented a strict double-submit cookie strategy with custom Axios interceptors automatically fetching and rotating `x-csrf-token` headers on all unsafe mutating requests.
+- **Brute Force Protection**: Developed specialized Express Rate Limiters (e.g., max 10 login attempts per 15 mins) that intelligently skip successful requests to punish bots without impacting legitimate users.
+
+### 2. High-Performance Media Pipeline
+Photographers upload massive raw image files, which traditionally cripple web performance. 
+- Integrated the **Cloudinary CDN** to handle on-the-fly image compression and WebP conversion.
+- **Database Refactoring**: Consolidated scattered image references into a centralized polymorphic `Portfolio` collection. I applied **compound MongoDB indexes** (`photographerId` + `purpose`) to reduce complex joins into a single, lightning-fast database query that returns all profile assets simultaneously.
+
+## Quality Assurance
+To ensure unbreakable production deployments, I built a robust **End-to-End (E2E) testing suite using Playwright**. The suite aggressively tests critical user flows—including the auth lifecycle and bento-grid drag-and-drop mechanics—preventing regressions before they reach the main branch. Strict **TypeScript** schemas and **Zod** API validations enforce end-to-end type safety across the network boundary.
