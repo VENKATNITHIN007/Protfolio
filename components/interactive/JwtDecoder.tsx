@@ -15,7 +15,6 @@ export function JwtDecoder() {
   const payload = "eyJ1c2VySWQiOiI1ZjhmYWU0Y2EyMTk0Iiwicm9sZSI6InBob3RvZ3JhcGhlciIsImlhdCI6MTcxNjM5ODQwMCwiZXhwIjoxNzE2NDA1NjAwfQ";
   const signature = "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
   
-  const jwt = `${header}.${payload}.${signature}`;
 
   return (
     <div className="my-8 rounded-xl border border-border/50 bg-card p-6 shadow-sm">

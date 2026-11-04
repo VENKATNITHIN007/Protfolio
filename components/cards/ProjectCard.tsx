@@ -12,10 +12,10 @@ import { ReactNode } from "react";
 export function ProjectCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <motion.div
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.2 }}
+      whileHover={{ y: -5, scale: 1.01 }}
+      transition={{ duration: 0.22, ease: "easeOut" }}
       className={cn(
-        "group relative flex flex-col h-full overflow-hidden rounded-lg border border-border bg-card p-6 transition-all hover:shadow-xl hover:border-primary/50",
+        "group relative flex flex-col h-full overflow-hidden rounded-xl border border-border bg-card/90 p-6 transition-all duration-300 hover:border-primary/80 hover:shadow-[0_0_30px_rgba(73,243,163,0.15)]",
         className
       )}
     >

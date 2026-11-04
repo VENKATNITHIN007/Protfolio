@@ -5,11 +5,11 @@ export const siteConfig = {
   url: "https://venkatnithin.space",
   ogImage: "https://venkatnithin.space/og.png",
   links: {
-    github: "https://github.com/venkatnithin007",
+    github: "https://github.com/VENKATNITHIN007",
     linkedin: "https://www.linkedin.com/in/venkat-nithin-085b4b200/",
     twitter: "https://x.com/Zoro404Error",
     twitterHandle: "@Zoro404Error",
-    email: "venkatnithinstudy@gmail.com",
+    email: "venkatnithinprof@gmail.com",
   },
   keywords: [
     "Venkat Nithin",
@@ -32,22 +32,21 @@ export const siteConfig = {
 };
 
 export const skills = {
-  languages: ["JavaScript", "TypeScript", "Python"],
-  frameworks: ["React", "Next.js", "Node.js", "Express"],
-  databases: ["MongoDB", "SQL"],
-  tools: [
-    "Authentication: JWT (Token Rotation), OAuth (Google), and NextAuth.js",
-    "File Management: Multer & Cloudinary CDN asset pipelines",
-    "PWA: Offline-first application architecture & Service Workers",
-    "Deployments: Automated CI/CD pipelines via Vercel & Railway",
-    "Forms & Validation: Type-safe schemas with React Hook Form & Zod",
-    "Styling & UI: Design systems with Tailwind CSS & shadcn/ui",
-    "State Management: Server-state (React Query) and Client-state (Zustand)",
-    "Testing: End-to-End (E2E) browser automation using Playwright",
-    "APIs: RESTful API design & third-party integrations (Resend API)",
-    "Automation: Custom event triggers and workflow orchestration (n8n)",
-    "Version Control: Git & collaborative team workflows on GitHub"
-  ]
+  languages: ["TypeScript", "JavaScript", "HTML", "CSS"],
+  frontend: ["React 19", "Next.js 15", "Tailwind CSS", "shadcn/ui"],
+  backend: ["Node.js", "Express.js", "REST APIs"],
+  databases: ["PostgreSQL", "MongoDB", "Prisma"],
+  devops: ["Docker", "Playwright E2E", "Git", "Linux"],
+  tools: ["Zod", "TanStack Query", "Zustand", "Cloudinary", "Resend"],
+  workflows: [
+    "Firm-Level Multi-Tenancy: Scoped queries and mutations isolating client data by firmId",
+    "API Boundary Validation: Strict Zod schemas blocking malformed payloads and bulk CSV imports",
+    "Real-Time Audit Streams: Event feeds monitoring filing status, deadlines, and staff actions",
+    "Feature-Sliced Design (FSD): Headless component composition for high modularity",
+    "Media Pipelines: Cloudinary WebP/AVIF dynamic transformations with automated orphan asset cleanup",
+    "Hardened Auth: Raw JWT token rotation, refresh cycles with bcrypt hashing in MongoDB, HttpOnly cookies, and CSRF protection",
+    "URL-Driven State: Multi-criteria filtering with search params as single source of truth and React Suspense fallbacks",
+  ],
 };
 
 export const education = {

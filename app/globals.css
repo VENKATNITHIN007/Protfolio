@@ -14,7 +14,7 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
-  --font-sans: var(--font-ibm-plex-mono);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -199,7 +199,8 @@ pre code {
 .prose p {
   margin-top: 1.25em;
   margin-bottom: 1.25em;
-  color: var(--muted-foreground);
+  color: var(--foreground);
+  opacity: 0.92;
 }
 
 .prose h1 {
@@ -250,7 +251,8 @@ pre code {
 .prose li {
   margin-top: 0.5em;
   margin-bottom: 0.5em;
-  color: var(--muted-foreground);
+  color: var(--foreground);
+  opacity: 0.92;
 }
 
 .prose blockquote {
@@ -274,4 +276,16 @@ pre code {
 .prose code {
   font-size: 0.875em;
   font-weight: 600;
+}
+
+.prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.prose a:hover {
+  color: var(--foreground);
 }

@@ -32,7 +32,7 @@ export function ContactForm({ className }: ContactFormProps) {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setIsSubmitted(true);
       setFormState({ name: "", email: "", subject: "", message: "" });
-    } catch (err) {
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);

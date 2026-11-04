@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/constants";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
-import { IntroAnimation } from "@/components/shared/IntroAnimation";
+import { HelloPreloader } from "@/components/shared/HelloPreloader";
 import { cn } from "@/lib/utils";
 
 // --- Fonts ---
@@ -109,7 +109,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <IntroAnimation />
+          <HelloPreloader />
           <div className="relative flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>

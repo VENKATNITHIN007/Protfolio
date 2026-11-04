@@ -13,19 +13,14 @@ export default function AboutPage() {
   return (
     <Container className="py-16">
       <Stack className="gap-16">
-        {/* Header / Bio */}
-        <Stack className="gap-6">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            About Me
+        {/* Header */}
+        <Stack className="gap-2">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl font-mono">
+            About
           </h1>
-          <div className="max-w-3xl text-lg text-muted-foreground leading-relaxed space-y-4">
-            <p>
-              I&apos;m a full-stack developer and SaaS builder who absolutely loves building applications.
-            </p>
-            <p>
-              I turn SaaS ideas into reality, having designed and shipped live production platforms like <strong>DueClock</strong> (live at <a href="https://dueclock.in" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">dueclock.in</a>) and <strong>AOMI Editorial</strong> (live at <a href="https://aomi.space" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">aomi.space</a>).
-            </p>
-          </div>
+          <p className="text-sm sm:text-base text-muted-foreground font-mono">
+            Technical background, core stack, production workflows, and education.
+          </p>
         </Stack>
 
         {/* Education */}
@@ -63,9 +58,9 @@ export default function AboutPage() {
 
         {/* Skills */}
         <Section className="border-none py-0">
-          <Stack className="gap-6">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              Skills & Technologies
+          <Stack className="gap-4">
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground font-mono">
+              Skills & Tools
             </h2>
             <SkillsSection />
           </Stack>

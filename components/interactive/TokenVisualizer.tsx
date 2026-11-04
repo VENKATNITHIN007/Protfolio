@@ -14,7 +14,7 @@ export function TokenVisualizer() {
     // Split by spaces but keep punctuation separate
     const rawPieces = input.split(/([ \.,!\?])/).filter(Boolean);
     
-    return rawPieces.map((piece, i) => {
+    return rawPieces.map((piece) => {
       // Mock some BPE logic - split long words sometimes
       if (piece.length > 7 && piece !== "Transformer") {
         return [

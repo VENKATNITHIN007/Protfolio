@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/constants";
 import { motion } from "motion/react";
 import { ThemeToggle } from "@/components/shared/ThemeProvider";
+import { SoundToggle } from "@/components/shared/SoundToggle";
 import { Container, Flex } from "@/components/shared/Layout";
 
 const navLinks = [
@@ -63,6 +64,7 @@ export function Header() {
           </Flex>
 
           <Flex className="gap-2">
+            <SoundToggle />
             <ThemeToggle />
 
             {/* Mobile Menu Button */}

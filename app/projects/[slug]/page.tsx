@@ -140,7 +140,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               Interested in working together?
             </h3>
             <p className="text-muted-foreground mb-4">
-              I'm always open to discussing new projects and opportunities.
+              I&apos;m always open to discussing new projects and opportunities.
             </p>
             <Link href="/contact">
               <Button>Get in Touch</Button>

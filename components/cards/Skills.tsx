@@ -1,54 +1,32 @@
 "use client";
 
-import { Code2, Database, Wrench } from "lucide-react";
-import { skills } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { Stack, Flex } from "@/components/shared/Layout";
 
-interface SkillCategoryProps {
-  title: string;
-  icon: React.ReactNode;
-  skills: string[];
-  vertical?: boolean;
-  className?: string;
-}
-
-function SkillCategory({ title, icon, skills, vertical = false, className }: SkillCategoryProps) {
-  return (
-    <Stack className={cn("gap-3", className)}>
-      <Flex className="gap-2">
-        {icon}
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-          {title}
-        </h3>
-      </Flex>
-      {vertical ? (
-        <Stack className="gap-2 pl-1">
-          {skills.map((skill) => (
-            <Flex
-              key={skill}
-              className="text-sm font-medium text-foreground bg-muted/30 hover:bg-muted/60 transition-all border border-border/50 rounded-md px-3.5 py-2.5 gap-3 w-full sm:max-w-2xl"
-            >
-              <span className="text-primary font-mono select-none text-base">›</span>
-              <span>{skill}</span>
-            </Flex>
-          ))}
-        </Stack>
-      ) : (
-        <div className="flex flex-wrap gap-2">
-          {skills.map((skill) => (
-            <span
-              key={skill}
-              className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-sm font-medium text-foreground ring-1 ring-inset ring-border"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      )}
-    </Stack>
-  );
-}
+const TECH_STACK = [
+  {
+    label: "Frontend",
+    items: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    label: "Backend",
+    items: ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "Prisma"],
+  },
+  {
+    label: "Tools & API",
+    items: [
+      "Zod (Validation)",
+      "React Query (Caching)",
+      "Resend (Emails)",
+      "Playwright (Testing)",
+      "Postman",
+      "Cloudinary",
+    ],
+  },
+  {
+    label: "Platform",
+    items: ["Linux", "Docker", "Git"],
+  },
+];
 
 interface SkillsProps {
   className?: string;
@@ -56,28 +34,32 @@ interface SkillsProps {
 
 export function Skills({ className }: SkillsProps) {
   return (
-    <Stack className={cn("gap-8", className)}>
-      <SkillCategory
-        title="Languages"
-        icon={<Code2 className="h-4 w-4 text-muted-foreground" />}
-        skills={skills.languages}
-      />
-      <SkillCategory
-        title="Frameworks"
-        icon={<Code2 className="h-4 w-4 text-muted-foreground" />}
-        skills={skills.frameworks}
-      />
-      <SkillCategory
-        title="Databases"
-        icon={<Database className="h-4 w-4 text-muted-foreground" />}
-        skills={skills.databases}
-      />
-      <SkillCategory
-        title="Tools & Workflows"
-        icon={<Wrench className="h-4 w-4 text-muted-foreground" />}
-        skills={skills.tools}
-        vertical
-      />
-    </Stack>
+    <div className={cn("divide-y divide-border/40 font-mono", className)}>
+      {TECH_STACK.map((group) => (
+        <div
+          key={group.label}
+          className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6 py-3 first:pt-0 last:pb-0"
+        >
+          {/* Category Label */}
+          <span className="w-28 shrink-0 text-xs font-semibold uppercase tracking-wider text-primary">
+            {group.label}
+          </span>
+
+          {/* Items with sleek minimalist slash separators (No boxes, minimal space) */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs sm:text-sm text-foreground/90">
+            {group.items.map((item, idx) => (
+              <span key={item} className="inline-flex items-center gap-2">
+                <span className="hover:text-primary transition-colors cursor-default">
+                  {item}
+                </span>
+                {idx < group.items.length - 1 && (
+                  <span className="text-muted-foreground/30 select-none">/</span>
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
